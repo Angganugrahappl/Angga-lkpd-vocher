@@ -1,0 +1,100 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 24px;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background-color: #f4f6f9;
+  color: #1e293b;
+}
+
+.portal-header {
+  width: 100%;
+  max-width: 640px;
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 32px 24px;
+  text-align: center;
+}
+
+.portal-tag {
+  margin: 0 0 8px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #0f766e;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+h1 {
+  margin: 0 0 8px;
+  font-size: 1.65rem;
+  color: #0f172a;
+}
+
+.portal-desc {
+  margin: 0 0 24px;
+  font-size: 0.95rem;
+  color: #475569;
+}
+
+.link-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.link-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px 18px;
+  border-radius: 10px;
+  text-decoration: none;
+  text-align: left;
+  border: 1px solid transparent;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.link-title {
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+.link-sub {
+  font-size: 0.85rem;
+  opacity: 0.9;
+}
+
+.link-primary {
+  background-color: #0f766e;
+  color: #ffffff;
+}
+
+.link-primary:hover {
+  background-color: #115e59;
+}
+
+.link-secondary {
+  background-color: #f8fafc;
+  color: #0f172a;
+  border-color: #cbd5e1;
+}
+
+.link-secondary:hover {
+  background-color: #f1f5f9;
+  border-color: #94a3b8;
+}
+
+@media (max-width: 540px) {
+  .link-pair {
+    grid-template-columns: 1fr;
+  }
+}
