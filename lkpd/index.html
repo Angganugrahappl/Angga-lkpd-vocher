@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LKPD — Proyek JavaScript: SMART VOUCHER</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="lkpd-container">
+    <header class="lkpd-header">
+      <p class="badge">TEACHING FACTORY (TeFa) TKJ • MINI ISP SEKOLAH</p>
+      <h1>PROYEK / TANTANGAN JAVASCRIPT: SMART VOUCHER</h1>
+      <p class="subtitle">Membangun Sistem Kasir Mini ISP Sekolah</p>
+
+      <div class="meta-grid">
+        <div class="meta-item">
+          <span class="meta-label">Nama</span>
+          <span class="meta-value">Angga Nugraha</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Kelas</span>
+          <span class="meta-value">X PPLG 1</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Tanggal</span>
+          <span class="meta-value">&nbsp;</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Waktu</span>
+          <span class="meta-value">135 menit</span>
+        </div>
+      </div>
+
+      <nav class="lkpd-nav" aria-label="Navigasi Isi LKPD">
+        <span class="nav-title">Navigasi Isi:</span>
+        <a href="#gambaran-proyek">Gambaran Proyek</a>
+        <a href="#produk-voucher">1. Data Produk</a>
+        <a href="#data-transaksi">2. Data Transaksi</a>
+        <a href="#ketentuan-perhitungan">3. Perhitungan</a>
+        <a href="#fitur-wajib">4. Fitur Wajib</a>
+        <a href="#hasil-diharapkan">5. Hasil Contoh</a>
+        <a href="#struktur-proyek">6. Struktur &amp; Ketentuan</a>
+        <a href="#tantangan-teknis">7. Tantangan Teknis</a>
+        <a href="#skenario-pengujian">8. Pengujian</a>
+        <a href="#rubrik-penilaian">9. Rubrik</a>
+        <a href="#refleksi-wawancara">10. Refleksi &amp; Jawaban</a>
+        <a href="#misi-tambahan">11. Misi Level 2</a>
+        <a href="#checklist-pengumpulan">12. Checklist</a>
+        <a href="#alokasi-waktu">13. Alokasi Waktu</a>
+      </nav>
+    </header>
+
+    <section id="gambaran-proyek" class="lkpd-section">
+      <h2>Gambaran Proyek</h2>
+      <p>
+        Kamu berperan sebagai junior programmer di Teaching Factory (TeFa) bidang TKJ. Unit Mini ISP sekolah
+        menjual voucher internet kepada warga sekolah. Petugas masih menghitung subtotal, diskon, biaya
+        administrasi, total pembayaran, dan uang kembalian secara manual. Tugasmu adalah membuat prototipe
+        aplikasi kasir sederhana bernama <strong>SMART VOUCHER</strong> menggunakan HTML, CSS, dan JavaScript.
+      </p>
+
+      <h3>Target Pembelajaran</h3>
+      <p>
+        Proyek ini menguji pemahaman JavaScript sampai materi operasi string dan aritmatika: JavaScript internal
+        dan eksternal, variabel, tipe data, input-output, <code>console.log()</code>, <code>typeof</code>, manipulasi string,
+        penggabungan string, dan operator aritmatika.
+      </p>
+
+      <h3>Batasan Materi</h3>
+      <p>
+        Jangan gunakan percabangan (<code>if/else</code>), perulangan (<code>for/while</code>), atau fungsi buatan sendiri pada proyek
+        utama. Fokuskan solusi pada materi yang telah dipelajari. Jika ada fitur yang belum pernah diajarkan,
+        konsultasikan kepada guru sebelum digunakan.
+      </p>
+    </section>
+
+    <section id="produk-voucher" class="lkpd-section">
+      <h2>1. Data Produk Voucher</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Jenis voucher</th>
+            <th>Harga</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Voucher 1 Jam</td>
+            <td>Rp2.000</td>
+          </tr>
+          <tr>
+            <td>Voucher 3 Jam</td>
+            <td>Rp5.000</td>
+          </tr>
+          <tr>
+            <td>Voucher 1 Hari</td>
+            <td>Rp10.000</td>
+          </tr>
+          <tr>
+            <td>Voucher 7 Hari</td>
+            <td>Rp25.000</td>
+          </tr>
+          <tr>
+            <td>Voucher 30 Hari</td>
+            <td>Rp75.000</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="data-transaksi" class="lkpd-section">
+      <h2>2. Data Transaksi yang Harus Diolah</h2>
+      <p>
+        Aplikasi menerima atau menggunakan data berikut: nama pelanggan, kelas pelanggan, kode transaksi,
+        jenis voucher, harga voucher, jumlah voucher yang dibeli, dan uang pembayaran. Data dapat dimasukkan
+        melalui <code>prompt()</code> atau form HTML sesuai arahan guru.
+      </p>
+    </section>
+
+    <section id="ketentuan-perhitungan" class="lkpd-section">
+      <h2>3. Ketentuan Perhitungan</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Komponen</th>
+            <th>Rumus</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Subtotal</td>
+            <td>Harga voucher &times; jumlah pembelian</td>
+          </tr>
+          <tr>
+            <td>Diskon</td>
+            <td>5% &times; subtotal</td>
+          </tr>
+          <tr>
+            <td>Biaya administrasi</td>
+            <td>Rp1.000</td>
+          </tr>
+          <tr>
+            <td>Total pembayaran</td>
+            <td>Subtotal &minus; diskon + biaya administrasi</td>
+          </tr>
+          <tr>
+            <td>Uang kembalian</td>
+            <td>Uang pembayaran &minus; total pembayaran</td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="note">
+        <strong>Penting:</strong> Semua hasil perhitungan harus berasal dari proses JavaScript. Jangan mengetik angka
+        hasil akhir secara manual ke dalam HTML.
+      </p>
+    </section>
+
+    <section id="fitur-wajib" class="lkpd-section">
+      <h2>4. Fitur Wajib Aplikasi</h2>
+      <ul class="feature-list">
+        <li>
+          <strong>A. Identitas transaksi:</strong> Buat variabel untuk menyimpan nama pelanggan, kelas pelanggan, dan kode transaksi.
+          Tanggal transaksi boleh ditambahkan jika materi Date sudah diperkenalkan.
+        </li>
+        <li>
+          <strong>B. Manipulasi string:</strong> Terapkan sekurang-kurangnya empat operasi berikut:
+          <code>toUpperCase()</code> untuk menampilkan nama pelanggan dengan huruf kapital,
+          <code>toLowerCase()</code> untuk mengubah teks jenis voucher menjadi huruf kecil,
+          <code>trim()</code> untuk membersihkan spasi di awal dan akhir nama,
+          <code>length</code> untuk menghitung jumlah karakter nama, serta penggabungan string untuk membuat kode atau informasi transaksi.
+        </li>
+        <li>
+          <strong>C. Perhitungan transaksi:</strong> Gunakan operator penjumlahan (<code>+</code>), pengurangan (<code>-</code>),
+          perkalian (<code>*</code>), dan pembagian (<code>/</code>) atau operasi persentase yang sesuai. Perhatikan perbedaan operator
+          <code>+</code> ketika digunakan pada string dan number.
+        </li>
+        <li>
+          <strong>D. Output transaksi:</strong> Tampilkan informasi transaksi menggunakan <code>console.log()</code>,
+          <code>alert()</code> atau elemen HTML. Gunakan template literal atau penggabungan string untuk menyusun struk.
+        </li>
+      </ul>
+    </section>
+
+    <section id="hasil-diharapkan" class="lkpd-section">
+      <h2>5. Gambaran Hasil yang Diharapkan</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Detail transaksi</th>
+            <th>Nilai contoh</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Nama pelanggan</td>
+            <td>BUDI SANTOSO</td>
+          </tr>
+          <tr>
+            <td>Kelas</td>
+            <td>XI TKJ 1</td>
+          </tr>
+          <tr>
+            <td>Kode transaksi</td>
+            <td>SV-001</td>
+          </tr>
+          <tr>
+            <td>Voucher</td>
+            <td>1 Hari</td>
+          </tr>
+          <tr>
+            <td>Harga voucher</td>
+            <td>Rp10.000</td>
+          </tr>
+          <tr>
+            <td>Jumlah</td>
+            <td>3</td>
+          </tr>
+          <tr>
+            <td>Subtotal</td>
+            <td>Rp30.000</td>
+          </tr>
+          <tr>
+            <td>Diskon 5%</td>
+            <td>Rp1.500</td>
+          </tr>
+          <tr>
+            <td>Biaya administrasi</td>
+            <td>Rp1.000</td>
+          </tr>
+          <tr>
+            <td>Total pembayaran</td>
+            <td>Rp29.500</td>
+          </tr>
+          <tr>
+            <td>Uang pembayaran</td>
+            <td>Rp50.000</td>
+          </tr>
+          <tr>
+            <td>Uang kembalian</td>
+            <td>Rp20.500</td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="caption">
+        Angka di atas merupakan contoh hasil perhitungan. Program harus menghitungnya secara otomatis berdasarkan data transaksi.
+      </p>
+    </section>
+
+    <section id="struktur-proyek" class="lkpd-section">
+      <h2>6. Struktur Folder Proyek</h2>
+      <pre class="folder-tree">smart-voucher/
+├── index.html
+├── style.css
+└── script.js</pre>
+
+      <h3>Ketentuan Pengerjaan</h3>
+      <ol class="numbered-list">
+        <li>Kerjakan secara individu.</li>
+        <li>Pisahkan HTML, CSS, dan JavaScript ke dalam file masing-masing.</li>
+        <li>Hubungkan <code>script.js</code> ke <code>index.html</code> dengan benar.</li>
+        <li>Gunakan nama variabel yang jelas dan konsisten.</li>
+        <li>Perhitungan wajib dilakukan menggunakan JavaScript.</li>
+        <li>Jangan menyalin kode teman.</li>
+        <li>Siapkan diri untuk menjelaskan kode yang dibuat.</li>
+      </ol>
+    </section>
+
+    <section id="tantangan-teknis" class="lkpd-section">
+      <h2>7. Tantangan Teknis</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>No.</th>
+            <th>Tantangan</th>
+            <th>Kompetensi</th>
+            <th>Jawaban / Implementasi</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1</td>
+            <td>Nama yang dimasukkan dengan huruf kecil ditampilkan dalam huruf kapital.</td>
+            <td>String</td>
+            <td><code>nama.toUpperCase()</code></td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td>Bersihkan spasi di awal dan akhir nama pelanggan.</td>
+            <td><code>trim()</code></td>
+            <td><code>nama.trim()</code></td>
+          </tr>
+          <tr>
+            <td>3</td>
+            <td>Tampilkan jumlah karakter nama pelanggan.</td>
+            <td><code>length</code></td>
+            <td><code>namaBersih.length</code></td>
+          </tr>
+          <tr>
+            <td>4</td>
+            <td>Buat kode transaksi dari gabungan beberapa variabel.</td>
+            <td>Concatenation</td>
+            <td><code>"SV-" + nomor + "-" + kelas</code></td>
+          </tr>
+          <tr>
+            <td>5</td>
+            <td>Hitung subtotal berdasarkan harga dan jumlah.</td>
+            <td>Perkalian</td>
+            <td><code>hargaVoucher * jumlahVoucher</code></td>
+          </tr>
+          <tr>
+            <td>6</td>
+            <td>Hitung diskon sebesar 5%.</td>
+            <td>Aritmatika</td>
+            <td><code>subtotal * 0.05</code></td>
+          </tr>
+          <tr>
+            <td>7</td>
+            <td>Hitung total pembayaran.</td>
+            <td>Aritmatika</td>
+            <td><code>subtotal - diskon + biayaAdmin</code></td>
+          </tr>
+          <tr>
+            <td>8</td>
+            <td>Hitung uang kembalian.</td>
+            <td>Pengurangan</td>
+            <td><code>uangBayar - totalBayar</code></td>
+          </tr>
+          <tr>
+            <td>9</td>
+            <td>Tampilkan tipe data harga, jumlah, dan nama.</td>
+            <td><code>typeof</code></td>
+            <td><code>typeof hargaVoucher</code>, <code>typeof jumlahVoucher</code>, <code>typeof nama</code></td>
+          </tr>
+          <tr>
+            <td>10</td>
+            <td>Tampilkan laporan transaksi lengkap di console.</td>
+            <td>Output</td>
+            <td><code>console.log(...)</code></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="skenario-pengujian" class="lkpd-section">
+      <h2>8. Skenario Pengujian</h2>
+      <p>
+        Uji program menggunakan seluruh data berikut. Setiap kasus menggunakan diskon 5% dan biaya administrasi Rp1.000.
+      </p>
+
+      <h3>Data Skenario Pengujian</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Kasus</th>
+            <th>Harga voucher</th>
+            <th>Jumlah</th>
+            <th>Pembayaran</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>A</td>
+            <td>Rp2.000</td>
+            <td>5</td>
+            <td>Rp20.000</td>
+          </tr>
+          <tr>
+            <td>B</td>
+            <td>Rp10.000</td>
+            <td>3</td>
+            <td>Rp50.000</td>
+          </tr>
+          <tr>
+            <td>C</td>
+            <td>Rp25.000</td>
+            <td>2</td>
+            <td>Rp60.000</td>
+          </tr>
+          <tr>
+            <td>D</td>
+            <td>Rp75.000</td>
+            <td>1</td>
+            <td>Rp100.000</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>Catatan Hasil Pengujian</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Kasus</th>
+            <th>Subtotal</th>
+            <th>Diskon</th>
+            <th>Total</th>
+            <th>Kembalian</th>
+            <th>Lulus?</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>A</td>
+            <td>Rp10.000</td>
+            <td>Rp500</td>
+            <td>Rp10.500</td>
+            <td>Rp9.500</td>
+            <td>Ya</td>
+          </tr>
+          <tr>
+            <td>B</td>
+            <td>Rp30.000</td>
+            <td>Rp1.500</td>
+            <td>Rp29.500</td>
+            <td>Rp20.500</td>
+            <td>Ya</td>
+          </tr>
+          <tr>
+            <td>C</td>
+            <td>Rp50.000</td>
+            <td>Rp2.500</td>
+            <td>Rp48.500</td>
+            <td>Rp11.500</td>
+            <td>Ya</td>
+          </tr>
+          <tr>
+            <td>D</td>
+            <td>Rp75.000</td>
+            <td>Rp3.750</td>
+            <td>Rp72.250</td>
+            <td>Rp27.750</td>
+            <td>Ya</td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="caption">
+        Bukti yang harus disiapkan: screenshot tampilan aplikasi, screenshot hasil perhitungan di console, dan screenshot pengujian empat kasus.
+      </p>
+    </section>
+
+    <section id="rubrik-penilaian" class="lkpd-section">
+      <h2>9. Rubrik Penilaian</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Aspek</th>
+            <th>Indikator</th>
+            <th>Bobot</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Variabel dan tipe data</td>
+            <td>Deklarasi dan penggunaan variabel benar.</td>
+            <td>15</td>
+          </tr>
+          <tr>
+            <td>Operasi string</td>
+            <td>Manipulasi dan penggabungan string benar.</td>
+            <td>15</td>
+          </tr>
+          <tr>
+            <td>Operasi aritmatika</td>
+            <td>Rumus perhitungan benar.</td>
+            <td>25</td>
+          </tr>
+          <tr>
+            <td>Input dan output</td>
+            <td>Data diterima dan hasil ditampilkan.</td>
+            <td>15</td>
+          </tr>
+          <tr>
+            <td>Struktur program</td>
+            <td>HTML, CSS, dan JS terpisah serta terhubung.</td>
+            <td>10</td>
+          </tr>
+          <tr>
+            <td>Ketepatan hasil</td>
+            <td>Lulus seluruh skenario pengujian.</td>
+            <td>10</td>
+          </tr>
+          <tr>
+            <td>Pemahaman kode</td>
+            <td>Mampu menjelaskan kode sendiri.</td>
+            <td>10</td>
+          </tr>
+          <tr class="total-row">
+            <td colspan="2"><strong>TOTAL</strong></td>
+            <td><strong>100</strong></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="refleksi-wawancara" class="lkpd-section">
+      <h2>10. Pertanyaan Refleksi dan Wawancara</h2>
+      <p>
+        Jawablah dengan bahasamu sendiri. Guru dapat meminta siswa menjelaskan atau menunjukkan bagian kode yang mendukung jawaban.
+      </p>
+
+      <div class="qa-card">
+        <h3>1. Mengapa harga voucher sebaiknya menggunakan tipe data number, bukan string?</h3>
+        <p class="answer">
+          <strong>Jawaban:</strong> Agar dapat langsung dipakai dalam operasi matematika seperti perkalian, penjumlahan, dan pengurangan tanpa memicu penggabungan teks atau <code>NaN</code>.
+        </p>
+      </div>
+
+      <div class="qa-card">
+        <h3>2. Apa perbedaan let, const, dan var?</h3>
+        <p class="answer">
+          <strong>Jawaban:</strong> <code>const</code> digunakan untuk nilai tetap yang tidak diubah ulang, <code>let</code> memiliki cakupan blok (<em>block scope</em>) dan nilainya bisa diubah, sedangkan <code>var</code> memiliki cakupan fungsi (<em>function scope</em>) dengan perilaku <em>hoisting</em> yang lebih lama dan kurang disarankan.
+        </p>
+      </div>
+
+      <div class="qa-card">
+        <h3>3. Apa yang terjadi jika hasil prompt() langsung dikalikan tanpa konversi tipe data?</h3>
+        <p class="answer">
+          <strong>Jawaban:</strong> Jika nilainya berupa string angka seperti <code>"10000"</code> dan <code>"3"</code>, operator <code>*</code> akan mengonversinya secara implisit menjadi angka (<code>30000</code>), tetapi jika input kosong atau bukan angka valid maka hasilnya menjadi <code>NaN</code>, dan pada operator <code>+</code> justru akan menggabung string alih-alih menjumlahkan.
+        </p>
+      </div>
+
+      <div class="qa-card">
+        <h3>4. Mengapa trim() berguna untuk mengolah nama pelanggan?</h3>
+        <p class="answer">
+          <strong>Jawaban:</strong> Untuk menghapus spasi berlebih di awal dan akhir input pengguna sehingga data nama lebih rapi dan panjang karakter (<code>length</code>) tidak ikut terhitung dari spasi yang tidak sengaja diketik.
+        </p>
+      </div>
+
+      <div class="qa-card">
+        <h3>5. Apa perbedaan toUpperCase() dan toLowerCase()?</h3>
+        <p class="answer">
+          <strong>Jawaban:</strong> <code>toUpperCase()</code> mengubah seluruh huruf pada string menjadi huruf kapital (besar), sedangkan <code>toLowerCase()</code> mengubah seluruh huruf pada string menjadi huruf kecil.
+        </p>
+      </div>
+
+      <div class="qa-card">
+        <h3>6. Bagaimana menghitung diskon 5% menggunakan JavaScript?</h3>
+        <p class="answer">
+          <strong>Jawaban:</strong> Mengalikan nilai <code>subtotal</code> dengan <code>0.05</code> atau <code>(subtotal * 5) / 100</code>, misalnya <code>let diskon = subtotal * 0.05;</code>.
+        </p>
+      </div>
+
+      <div class="qa-card">
+        <h3>7. Apa perbedaan operator + untuk string dan number?</h3>
+        <p class="answer">
+          <strong>Jawaban:</strong> Pada tipe <code>number</code>, <code>+</code> melakukan penjumlahan aritmatika; pada tipe <code>string</code> (atau jika salah satu operan bertipe <code>string</code>), <code>+</code> melakukan penggabungan teks (<em>string concatenation</em>).
+        </p>
+      </div>
+
+      <div class="qa-card">
+        <h3>8. Mengapa kode JavaScript sebaiknya dipisahkan ke file eksternal?</h3>
+        <p class="answer">
+          <strong>Jawaban:</strong> Agar struktur HTML tetap bersih, kode mudah dirawat dan dibaca, serta dapat digunakan kembali atau di-<em>cache</em> oleh browser.
+        </p>
+      </div>
+
+      <div class="qa-card">
+        <h3>9. Apa fungsi console.log() dalam proses debugging?</h3>
+        <p class="answer">
+          <strong>Jawaban:</strong> Untuk mencetak nilai variabel, hasil perhitungan, atau tipe data ke Developer Console browser guna memeriksa alur program dan menemukan letak kesalahan.
+        </p>
+      </div>
+
+      <div class="qa-card">
+        <h3>10. Jika jumlah voucher berubah dari 3 menjadi 10, bagian mana dari program yang harus berubah?</h3>
+        <p class="answer">
+          <strong>Jawaban:</strong> Cukup nilai variabel jumlah voucher (misalnya <code>jumlahVoucher = 10</code> atau input jumlah pada form/<code>prompt</code>), sedangkan rumus <code>subtotal</code>, <code>diskon</code>, <code>total</code>, dan <code>kembalian</code> tetap berjalan otomatis.
+        </p>
+      </div>
+    </section>
+
+    <section id="misi-tambahan" class="lkpd-section">
+      <h2>11. Misi Tambahan (Level 2)</h2>
+      <p>Untuk siswa yang telah menyelesaikan fitur wajib:</p>
+      <ul class="feature-list">
+        <li>Buat kode transaksi yang menggabungkan inisial nama dan kelas.</li>
+        <li>Buat ringkasan transaksi menggunakan template literal.</li>
+        <li>Hitung rata-rata harga voucher dari beberapa data voucher yang disediakan guru.</li>
+        <li>Tampilkan jumlah karakter nama pelanggan setelah spasi di awal dan akhir dibersihkan.</li>
+        <li>Percantik struk menggunakan CSS.</li>
+      </ul>
+      <p class="note">
+        Fitur tambahan tetap tidak boleh menggunakan percabangan, perulangan, atau fungsi buatan sendiri.
+      </p>
+    </section>
+
+    <section id="checklist-pengumpulan" class="lkpd-section">
+      <h2>12. Checklist Pengumpulan</h2>
+      <ul class="checklist">
+        <li>&#9745; Folder proyek <code>smart-voucher</code>.</li>
+        <li>&#9745; File <code>index.html</code>, <code>style.css</code>, dan <code>script.js</code>.</li>
+        <li>&#9745; Screenshot tampilan aplikasi.</li>
+        <li>&#9745; Screenshot hasil perhitungan di console.</li>
+        <li>&#9745; Screenshot empat skenario pengujian.</li>
+        <li>&#9745; Penjelasan minimal lima bagian kode yang dianggap paling penting.</li>
+      </ul>
+    </section>
+
+    <section id="alokasi-waktu" class="lkpd-section">
+      <h2>13. Alokasi Waktu</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Kegiatan</th>
+            <th>Waktu</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Memahami studi kasus</td>
+            <td>15 menit</td>
+          </tr>
+          <tr>
+            <td>Merancang variabel dan algoritma</td>
+            <td>15 menit</td>
+          </tr>
+          <tr>
+            <td>Membuat program</td>
+            <td>60 menit</td>
+          </tr>
+          <tr>
+            <td>Pengujian dan debugging</td>
+            <td>25 menit</td>
+          </tr>
+          <tr>
+            <td>Presentasi dan wawancara</td>
+            <td>20 menit</td>
+          </tr>
+          <tr class="total-row">
+            <td><strong>TOTAL</strong></td>
+            <td><strong>135 menit</strong></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <footer class="lkpd-footer">
+      <h3>Pesan untuk Programmer</h3>
+      <p>
+        Program yang baik bukan hanya program yang terlihat menarik, tetapi program yang menghasilkan
+        perhitungan benar, mengolah data dengan tepat, dan dapat dijelaskan oleh pembuatnya. Pastikan kamu
+        memahami setiap baris kode yang kamu tulis.
+      </p>
+      <p class="closing">Selamat berkarya dan jadilah programmer yang teliti!</p>
+    </footer>
+  </main>
+</body>
+</html>
