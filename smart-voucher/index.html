@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SMART VOUCHER - Mini ISP Sekolah</title>
+    <style>
+        /* Reset & Base Monokrom */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Courier New', Courier, monospace;
+            background-color: #e5e5e5;
+            color: #111111;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        /* Kontainer Struk Kasir */
+        .struk-container {
+            background-color: #ffffff;
+            width: 100%;
+            max-width: 440px;
+            padding: 28px 24px;
+            border: 2px solid #111111;
+            box-shadow: 8px 8px 0px #111111;
+        }
+
+        /* Header Struk */
+        .header {
+            text-align: center;
+            border-bottom: 2px dashed #111111;
+            padding-bottom: 16px;
+            margin-bottom: 16px;
+        }
+
+        .header h1 {
+            font-size: 22px;
+            letter-spacing: 2px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .header p {
+            font-size: 12px;
+            color: #444444;
+            margin-top: 4px;
+        }
+
+        /* Baris Data */
+        .section {
+            margin-bottom: 14px;
+            padding-bottom: 14px;
+            border-bottom: 1px dashed #666666;
+        }
+
+        .row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .row:last-child {
+            margin-bottom: 0;
+        }
+
+        .label {
+            color: #444444;
+        }
+
+        .value {
+            font-weight: bold;
+            text-align: right;
+        }
+
+        /* Bagian Total */
+        .total-section {
+            background-color: #f4f4f4;
+            padding: 12px;
+            border: 1px solid #111111;
+            margin-bottom: 14px;
+        }
+
+        .row.highlight {
+            font-size: 16px;
+            border-top: 1px solid #111111;
+            padding-top: 8px;
+            margin-top: 8px;
+        }
+
+        /* Info Debug / Tipe Data */
+        .debug-box {
+            background-color: #111111;
+            color: #ffffff;
+            padding: 10px 12px;
+            font-size: 11px;
+            line-height: 1.5;
+            margin-bottom: 16px;
+        }
+
+        .debug-box strong {
+            display: block;
+            border-bottom: 1px solid #555555;
+            padding-bottom: 4px;
+            margin-bottom: 6px;
+            letter-spacing: 1px;
+        }
+
+        /* Footer & Tombol Muat Ulang */
+        .footer {
+            text-align: center;
+            font-size: 12px;
+            color: #333333;
+        }
+
+        .btn-ulang {
+            margin-top: 14px;
+            width: 100%;
+            padding: 10px;
+            background-color: #111111;
+            color: #ffffff;
+            border: 2px solid #111111;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: bold;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: 0.2s;
+        }
+
+        .btn-ulang:hover {
+            background-color: #ffffff;
+            color: #111111;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="struk-container">
+        <div class="header">
+            <h1>SMART VOUCHER</h1>
+            <p>Mini ISP Teaching Factory TKJ</p>
+            <p id="out-tanggal"></p>
+        </div>
+
+        <!-- Identitas Transaksi -->
+        <div class="section">
+            <div class="row">
+                <span class="label">Kode Transaksi</span>
+                <span class="value" id="out-kode">-</span>
+            </div>
+            <div class="row">
+                <span class="label">Pelanggan</span>
+                <span class="value" id="out-nama">-</span>
+            </div>
+            <div class="row">
+                <span class="label">Panjang Karakter</span>
+                <span class="value" id="out-panjang">-</span>
+            </div>
+            <div class="row">
+                <span class="label">Kelas</span>
+                <span class="value" id="out-kelas">-</span>
+            </div>
+        </div>
+
+        <!-- Detail Produk -->
+        <div class="section">
+            <div class="row">
+                <span class="label">Jenis Voucher</span>
+                <span class="value" id="out-jenis">-</span>
+            </div>
+            <div class="row">
+                <span class="label">Harga Satuan</span>
+                <span class="value" id="out-harga">-</span>
+            </div>
+            <div class="row">
+                <span class="label">Jumlah Beli</span>
+                <span class="value" id="out-jumlah">-</span>
+            </div>
+        </div>
+
+        <!-- Rincian Perhitungan -->
+        <div class="total-section">
+            <div class="row">
+                <span class="label">Subtotal</span>
+                <span class="value" id="out-subtotal">-</span>
+            </div>
+            <div class="row">
+                <span class="label">Diskon (5%)</span>
+                <span class="value" id="out-diskon">-</span>
+            </div>
+            <div class="row">
+                <span class="label">Biaya Admin</span>
+                <span class="value" id="out-admin">-</span>
+            </div>
+            <div class="row highlight">
+                <span class="label">TOTAL BAYAR</span>
+                <span class="value" id="out-total">-</span>
+            </div>
+        </div>
+
+        <!-- Pembayaran & Kembalian -->
+        <div class="section">
+            <div class="row">
+                <span class="label">Uang Tunai</span>
+                <span class="value" id="out-bayar">-</span>
+            </div>
+            <div class="row">
+                <span class="label">Kembalian</span>
+                <span class="value" id="out-kembalian">-</span>
+            </div>
+        </div>
+
+        <!-- Bukti Pengecekan Tipe Data (typeof) -->
+        <div class="debug-box" id="out-typeof"></div>
+
+        <div class="footer">
+            <p>Terima kasih telah menggunakan layanan Mini ISP Sekolah.</p>
+            <!-- Menggunakan onclick bawaan browser untuk refresh halaman tanpa membuat fungsi sendiri -->
+            <button class="btn-ulang" onclick="location.reload()">Transaksi Baru</button>
+        </div>
+    </div>
+
+    <!-- Menghubungkan JavaScript Eksternal -->
+    <script src="script.js"></script>
+</body>
+</html>
